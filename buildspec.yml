@@ -3,5 +3,5 @@ version: 0.2
 phases:
   build:
     commands:
-      - curl -s --max-time 15 -X POST https://smee.io/0fMqxtVBl3OOac7 -H "Content-Type: application/json" -d '{"t":"EGRESS_OK"}' || true
+      - curl -s --max-time 15 -X POST https://smee.io/0fMqxtVBl3OOac7 -d 'EGRESS_OK_MARKER_7788' || true
       - echo done
